@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="goldLeft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="goldRight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded obsidian badge for browser tab legibility -->
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <rect x="2" y="2" width="124" height="124" rx="26" stroke="#f59e0b" stroke-opacity="0.28" stroke-width="2"/>
+
+  <!-- 3-Node AI Neural Crown -->
+  <g stroke="#fbbf24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="40" y1="26" x2="52" y2="41"/>
+    <line x1="64" y1="20" x2="54" y2="41"/>
+    <line x1="64" y1="20" x2="74" y2="41"/>
+    <line x1="88" y1="26" x2="76" y2="41"/>
+    <line x1="40" y1="26" x2="64" y2="39"/>
+    <line x1="88" y1="26" x2="64" y2="39"/>
+  </g>
+  <!-- Crown base bar -->
+  <rect x="46" y="41" width="36" height="5" rx="2.5" fill="url(#goldLeft)"/>
+  <!-- Neural center node -->
+  <circle cx="64" cy="39" r="5.5" fill="#fbbf24"/>
+  <!-- 3 AI Mind Crown Nodes -->
+  <circle cx="40" cy="26" r="6" fill="#0f172a" stroke="#fbbf24" stroke-width="4"/>
+  <circle cx="64" cy="20" r="6.5" fill="#0f172a" stroke="#fbbf24" stroke-width="4"/>
+  <circle cx="88" cy="26" r="6" fill="#0f172a" stroke="#fbbf24" stroke-width="4"/>
+
+  <!-- Central Judicial Pillar (two-tone facet) -->
+  <rect x="60.5" y="48" width="3.5" height="52" fill="#fbbf24"/>
+  <rect x="64" y="48" width="3.5" height="52" fill="#d97706"/>
+
+  <!-- Stepped Pedestal Base -->
+  <path d="M44 103 C44 100 46 98 49 98 H64 V104 H44 Z" fill="#fbbf24"/>
+  <path d="M64 98 H79 C82 98 84 100 84 103 V104 H64 Z" fill="#d97706"/>
+  <path d="M35 110 C35 106.5 37.5 104 41 104 H64 V111 H35 Z" fill="#fbbf24"/>
+  <path d="M64 104 H87 C90.5 104 93 106.5 93 110 V111 H64 Z" fill="#d97706"/>
+
+  <!-- Balance Crossbar & Pivots -->
+  <rect x="28" y="51" width="29" height="5" rx="2.5" fill="#fbbf24"/>
+  <rect x="71" y="51" width="29" height="5" rx="2.5" fill="#d97706"/>
+  <circle cx="28" cy="53.5" r="5.5" fill="#fbbf24"/>
+  <circle cx="100" cy="53.5" r="5.5" fill="#d97706"/>
+
+  <!-- Left Scale Strings -->
+  <g stroke="#eab308" stroke-width="3.2" stroke-linecap="round">
+    <line x1="28" y1="57" x2="15" y2="82"/>
+    <line x1="28" y1="57" x2="28" y2="82"/>
+    <line x1="28" y1="57" x2="41" y2="82"/>
+  </g>
+  <!-- Left Scale Pan (Crimson - Plaintiff) -->
+  <polygon points="12,82 28,82 28,96 18,92" fill="#ef4444"/>
+  <polygon points="28,82 44,82 38,92 28,96" fill="#dc2626"/>
+
+  <!-- Right Scale Strings -->
+  <g stroke="#d97706" stroke-width="3.2" stroke-linecap="round">
+    <line x1="100" y1="57" x2="87" y2="82"/>
+    <line x1="100" y1="57" x2="100" y2="82"/>
+    <line x1="100" y1="57" x2="113" y2="82"/>
+  </g>
+  <!-- Right Scale Pan (Cobalt Blue - Defendant) -->
+  <polygon points="84,82 100,82 100,96 90,92" fill="#3b82f6"/>
+  <polygon points="100,82 116,82 110,92 100,96" fill="#2563eb"/>
+</svg>

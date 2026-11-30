@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 8 9 12;
+    --foreground: 248 250 252;
+  }
+
+  body {
+    background-color: #08090c;
+    color: #f1f5f9;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0f1117;
+}
+::-webkit-scrollbar-thumb {
+  background: #232838;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #323b4e;
+}
+
+/* Ambient glow & badge styling */
+.glow-plaintiff {
+  box-shadow: 0 0 25px -5px rgba(220, 38, 38, 0.25);
+}
+.glow-defendant {
+  box-shadow: 0 0 25px -5px rgba(37, 99, 235, 0.25);
+}
+.glow-judge {
+  box-shadow: 0 0 25px -5px rgba(217, 119, 6, 0.3);
+}
+
+/* Legal watermark / stamp effect */
+.verdict-stamp {
+  border: 3px solid;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 800;
+  display: inline-block;
+  padding: 0.4rem 1.2rem;
+  transform: rotate(-3deg);
+  user-select: none;
+}
+
