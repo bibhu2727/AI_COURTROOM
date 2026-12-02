@@ -46,25 +46,26 @@ async def stream_trial_execution(
     trial_input: TrialInput,
     request: Request,
     x_owner_token: Optional[str] = Header(None, alias="X-Trial-Owner-Token"),
-    db: AsyncSession = Depends(get_db),
 ):
     """
     Server-Sent Events (SSE) streaming execution returning genuine sequential trial-stage events.
     Both streaming and synchronous routes use the identical TrialOrchestrator service.
     """
+    from app.models.database import async_session_factory
     event_queue: asyncio.Queue = asyncio.Queue()
 
     async def event_callback(event_name: str, payload: dict):
         await event_queue.put({"event": event_name, "data": json.dumps(payload)})
 
     async def runner():
-        orchestrator = TrialOrchestrator(db_session=db)
         try:
-            await orchestrator.execute_trial(
-                trial_input=trial_input,
-                owner_token=x_owner_token,
-                event_callback=event_callback,
-            )
+            async with async_session_factory() as stream_db:
+                orchestrator = TrialOrchestrator(db_session=stream_db)
+                await orchestrator.execute_trial(
+                    trial_input=trial_input,
+                    owner_token=x_owner_token,
+                    event_callback=event_callback,
+                )
         except SafetyViolationException as sve:
             await event_queue.put({
                 "event": "trial_failed",

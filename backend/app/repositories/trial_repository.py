@@ -42,7 +42,7 @@ class TrialRepository:
         owner_token: Optional[str] = None,
     ) -> TrialEntity:
         """Persist completed trial, agent executions, verdict, and preferences in a single transaction."""
-        now = datetime.now(timezone.utc)
+        now = datetime.now(timezone.utc).replace(tzinfo=None)
         token_hash = _hash_token(owner_token)
 
         trial = TrialEntity(
