@@ -4,8 +4,8 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { getUserHistory, deleteTrial } from "@/lib/api";
-import { getRecentTrials, saveStoredDraft } from "@/lib/storage";
-import { DEMO_SCENARIOS } from "@/lib/demo-data";
+import { getRecentTrials, saveStoredDraft, defaultPreferences } from "@/lib/storage";
+import { DEMO_SCENARIOS, ALL_DEMO_SCENARIOS } from "@/lib/demo-data";
 import {
   Scale,
   Gavel,
@@ -61,12 +61,18 @@ export default function DashboardPage() {
   };
 
   const launchDemo = (scenarioId: string) => {
-    const sc = DEMO_SCENARIOS.find((s) => s.id === scenarioId) || DEMO_SCENARIOS[0];
+    const sc = ALL_DEMO_SCENARIOS.find((s) => s.id === scenarioId) || DEMO_SCENARIOS[0];
     saveStoredDraft({
       ...sc.data,
+      preferences: {
+        ...defaultPreferences,
+        ...sc.data.preferences,
+        jurisdiction_mode: sc.data.preferences?.jurisdiction_mode || (sc.region === "India" ? "India" : "Global"),
+        language: sc.data.preferences?.language || "English",
+      },
       consent_confirmed: true,
       disclaimer_acknowledged: true,
-      is_demo: true,
+      is_demo: false,
     });
     router.push("/trial/demo-launch/courtroom");
   };

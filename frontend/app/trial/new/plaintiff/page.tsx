@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { WizardProgress } from "@/components/intake/WizardProgress";
-import { getStoredDraft, saveStoredDraft } from "@/lib/storage";
+import { getStoredDraft, saveStoredDraft, clearStoredDraft, defaultPreferences } from "@/lib/storage";
 import { CaseCategory, JurisdictionMode, TrialLanguage } from "@/lib/types";
 import { DEMO_SCENARIOS, INDIA_DEMO_SCENARIOS, ALL_DEMO_SCENARIOS } from "@/lib/demo-data";
 import { ArrowRight, Sparkles, User, Users, Calendar, Target, HelpCircle, Globe, Languages } from "lucide-react";
@@ -32,6 +32,7 @@ export default function PlaintiffStepPage() {
   const [desiredResolution, setDesiredResolution] = useState("");
   const [jurisdictionMode, setJurisdictionMode] = useState<JurisdictionMode>("Global");
   const [language, setLanguage] = useState<TrialLanguage>("English");
+  const [selectedPreset, setSelectedPreset] = useState<string>("");
 
   useEffect(() => {
     const draft = getStoredDraft();
@@ -67,7 +68,9 @@ export default function PlaintiffStepPage() {
       plaintiff_grievance: grievance.trim(),
       approximate_date: approxDate.trim(),
       desired_resolution: desiredResolution.trim(),
+      is_demo: false,
       preferences: {
+        ...defaultPreferences,
         ...getStoredDraft().preferences,
         case_category: caseCategory,
         jurisdiction_mode: jurisdictionMode,
@@ -81,6 +84,7 @@ export default function PlaintiffStepPage() {
   const loadPreset = (scenarioId: string) => {
     const scenario = ALL_DEMO_SCENARIOS.find((s) => s.id === scenarioId);
     if (!scenario) return;
+    setSelectedPreset(scenarioId);
     const nextMode = scenario.data.preferences?.jurisdiction_mode || (scenario.region === "India" ? "India" : "Global");
     const nextLang = scenario.data.preferences?.language || "English";
     setPlaintiffName(scenario.data.plaintiff_name || "");
@@ -97,14 +101,56 @@ export default function PlaintiffStepPage() {
       defendant_response: scenario.data.defendant_response || "",
       evidence_text: scenario.data.evidence_text || "",
       desired_resolution: scenario.data.desired_resolution || "",
+      is_demo: false,
       preferences: {
-        ...getStoredDraft().preferences,
+        ...defaultPreferences,
         ...scenario.data.preferences,
         jurisdiction_mode: nextMode,
         language: nextLang,
       },
     });
     toast.success(`Loaded preset: "${scenario.title}"`);
+  };
+
+  const handleClearForm = () => {
+    clearStoredDraft();
+    setSelectedPreset("");
+    setPlaintiffName("");
+    setDefendantName("");
+    setCaseCategory("Roommate conflict");
+    setGrievance("");
+    setApproxDate("");
+    setDesiredResolution("");
+    toast.info("Cleared form for a new case.");
+  };
+
+  const handleModeSwitch = (mode: JurisdictionMode) => {
+    setJurisdictionMode(mode);
+    const nextLang: TrialLanguage = mode === "Global" ? "English" : language;
+    if (mode === "Global") setLanguage("English");
+
+    // If the currently filled names match a sample preset from the other region, clear or switch cleanly
+    const matchesOtherRegion = (mode === "Global" ? INDIA_DEMO_SCENARIOS : DEMO_SCENARIOS).some(
+      (s) => s.data.plaintiff_name === plaintiffName && s.data.defendant_name === defendantName
+    );
+    if (matchesOtherRegion) {
+      setSelectedPreset("");
+      setPlaintiffName("");
+      setDefendantName("");
+      setGrievance("");
+      setDesiredResolution("");
+      clearStoredDraft();
+    }
+
+    saveStoredDraft({
+      is_demo: false,
+      preferences: {
+        ...defaultPreferences,
+        ...getStoredDraft().preferences,
+        jurisdiction_mode: mode,
+        language: nextLang,
+      },
+    });
   };
 
   if (!mounted) return null;
@@ -132,8 +178,8 @@ export default function PlaintiffStepPage() {
           <div className="flex items-center gap-2">
             <span className="text-xs text-slate-400 font-medium hidden sm:inline">Try an example:</span>
             <select
+              value={selectedPreset}
               onChange={(e) => loadPreset(e.target.value)}
-              defaultValue=""
               className="bg-surface-subtle border border-surface-border text-slate-200 text-xs rounded-lg px-3 py-2 outline-none focus:border-amber-500 max-w-[260px]"
             >
               <option value="" disabled>Select a sample dispute...</option>
@@ -148,6 +194,16 @@ export default function PlaintiffStepPage() {
                 ))}
               </optgroup>
             </select>
+            {(plaintiffName || grievance) && (
+              <button
+                type="button"
+                onClick={handleClearForm}
+                className="px-2.5 py-2 rounded-lg bg-surface-subtle hover:bg-surface border border-surface-border text-xs text-slate-400 hover:text-slate-200 transition-colors"
+                title="Clear form"
+              >
+                Clear
+              </button>
+            )}
           </div>
         </div>
 
@@ -159,10 +215,7 @@ export default function PlaintiffStepPage() {
             <div className="flex items-center gap-1 bg-surface p-0.5 rounded-lg border border-surface-border">
               <button
                 type="button"
-                onClick={() => {
-                  setJurisdictionMode("Global");
-                  setLanguage("English");
-                }}
+                onClick={() => handleModeSwitch("Global")}
                 className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all ${
                   jurisdictionMode === "Global"
                     ? "bg-amber-500 text-slate-950 font-bold"
@@ -173,7 +226,7 @@ export default function PlaintiffStepPage() {
               </button>
               <button
                 type="button"
-                onClick={() => setJurisdictionMode("India")}
+                onClick={() => handleModeSwitch("India")}
                 className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all ${
                   jurisdictionMode === "India"
                     ? "bg-gradient-to-r from-orange-500 via-amber-400 to-emerald-500 text-slate-950 font-bold"
